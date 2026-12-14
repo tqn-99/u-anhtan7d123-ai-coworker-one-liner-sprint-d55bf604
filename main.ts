@@ -23,6 +23,10 @@ for (const required of ["Dave", "14 times", "prod", "Senior VP of Apologies"]) {
   }
 }
 
+if (line.trim() !== line) {
+  throw new Error("entry must not have leading or trailing whitespace");
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
